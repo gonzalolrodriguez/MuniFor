@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MuniFor - Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar shadow">
+    <div class="contenedor flex-between">
+      <h1 class="logo">MuniFor<span class="accent"></span></h1>
+      <nav id="nav" class="nav">
+        <button id="btnLogin" class="btn small">Ingresar</button>
+        <button id="btnRegistro" class="btn accent small">Registrarse</button>
+        <button id="btnReportar" class="btn primary small">Reportar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main contenedor">
+    <section class="panel" id="loginPanel" hidden>
+      <h2>Iniciar sesión</h2>
+      <form id="formLogin">
+        <label>Email
+          <input name="email" type="email" required placeholder="ejemplo@correo.com">
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+        </label>
+        <label>Rol
+          <select name="rol" id="rolSelect" required>
+            <option value="ciudadano">Ciudadano</option>
+            <option value="trabajador">Trabajador</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </label>
+        <div class="acciones">
+          <button class="btn primary" type="submit">Ingresar</button>
+        </div>
+      </form>
+      <small>¿No tienes cuenta? <a href="#" id="linkRegistro">Regístrate aquí</a></small>
+    </section>
+
+    <section class="panel" id="registroPanel" hidden>
+      <h2>Registro de Ciudadano</h2>
+      <form id="formRegistro">
+        <label>Nombre completo
+          <input name="nombre" type="text" required placeholder="Tu nombre completo">
+        </label>
+        <label>Email
+          <input name="email" type="email" required placeholder="ejemplo@correo.com">
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+        </label>
+        <div class="acciones">
+          <button class="btn accent" type="submit">Registrarse</button>
+          <button class="btn" type="button" id="cancelRegistro">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="reportPanel">
+      <h2>Crear Reporte</h2>
+      <form id="formReporte">
+        <label>Título
+          <input name="titulo" required placeholder="Título del reporte">
+        </label>
+        <label>Descripción
+          <textarea name="descripcion" placeholder="Describe el problema"></textarea>
+        </label>
+        <label>Tipo
+          <select name="tipo_reporte" id="tipoReporteSelect"></select>
+        </label>
+        <label>Fotos
+          <input type="file" name="fotos" id="fotos" multiple accept="image/*">
+        </label>
+        <label>Ubicación automática
+          <input type="checkbox" id="usarGeo">
+        </label>
+        <div class="acciones">
+          <button class="btn primary" type="submit">Enviar</button>
+        </div>
+      </form>
+      <div id="status"></div>
+    </section>
+
+    <section class="panel" id="mapHeat">
+      <h2>Ubicá tu reporte</h2>
+      <div id="mapPlaceholder" class="map-placeholder">Mapa interactivo</div>
+    </section>
+  </main>
+
+  <footer class="footer shadow">
+    <div class="contenedor">© Municipalidad - Demo educativa</div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

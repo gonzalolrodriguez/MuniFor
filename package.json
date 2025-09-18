@@ -1,0 +1,26 @@
+{
+  "name": "reportes-municipales-demo-v2",
+  "version": "1.0.0",
+  "description": "Demo MERN-style backend (Express + MongoDB) + frontend (HTML/CSS/JS) para reportes municipales - versión con registro y login mejorados",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "seed:roles": "node server/seedRoles.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.3.1",
+    "morgan": "^1.10.1",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
